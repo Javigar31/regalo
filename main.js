@@ -144,11 +144,19 @@ function morphTo(shape) {
     }
 
     // Change colors based on shape
-    const color = shape === 'heart' ? 0xff0080 : (shape === 'naza' ? 0x00ffff : 0xffb0ca);
+    const colorHex = shape === 'heart' ? "#ff0080" : (shape === 'naza' ? "#00ffff" : "#ffb0ca");
+    const colorObj = new THREE.Color(colorHex);
+    
     gsap.to(particles.material.color, {
-        r: new THREE.Color(color).r,
-        g: new THREE.Color(color).g,
-        b: new THREE.Color(color).b,
+        r: colorObj.r,
+        g: colorObj.g,
+        b: colorObj.b,
+        duration: 1
+    });
+
+    // Update Global CSS Variable for Dot Grid
+    gsap.to(':root', {
+        '--primary': colorHex,
         duration: 1
     });
 }
@@ -157,10 +165,19 @@ function onMouseMove(event) {
     const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
     const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
 
+    // Update Three.js rotation
     gsap.to(particles.rotation, {
         y: mouseX * 0.2,
         x: -mouseY * 0.2,
         duration: 2,
+        ease: "power2.out"
+    });
+
+    // Update CSS Flashlight
+    gsap.to(':root', {
+        '--mouse-x': event.clientX + 'px',
+        '--mouse-y': event.clientY + 'px',
+        duration: 0.5,
         ease: "power2.out"
     });
 }

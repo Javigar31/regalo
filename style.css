@@ -27,8 +27,34 @@ body {
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.dot-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 1;
     pointer-events: none;
+    opacity: 0.4; /* Base visibility slightly lower to highlight the intense glow */
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1.2px, transparent 0);
+    background-size: 12px 12px;
+}
+
+.dot-grid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, var(--primary) 1.5px, transparent 0);
+    background-size: 12px 12px;
+    mask-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 200px);
+    -webkit-mask-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 200px);
+    opacity: 1;
+    filter: drop-shadow(0 0 3px var(--primary)) saturate(1.5);
+    transition: background-image 1s ease, filter 1s ease;
 }
 
 .content-wrapper {
