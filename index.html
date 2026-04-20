@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Naza | Premium Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 3D Background Canvas -->
+        <canvas id="three-canvas"></canvas>
+
+        <!-- UI Layers -->
+        <main class="content-wrapper">
+
+
+            <section class="hero">
+                <div class="glass-card" id="greeting-card">
+                    <h1 class="pulsing-text">Feliz Cumpleaños, <span class="highlight">Naza</span></h1>
+     
+                    <div class="glow-orb"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Intro Overlay -->
+        <div id="intro-overlay">
+            <div class="star"></div>
+        </div>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

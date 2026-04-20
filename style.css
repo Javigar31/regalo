@@ -1,0 +1,154 @@
+:root {
+    --bg-color: #0a0a0a;
+    --surface: #131313;
+    --primary: #ffb0ca; /* Electric Pink */
+    --primary-container: #ff479c;
+    --secondary: #00ffff; /* Cyan */
+    --on-surface: #e5e2e1;
+    --manrope: 'Manrope', sans-serif;
+    --glass-bg: rgba(21, 21, 21, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--on-surface);
+    font-family: var(--manrope);
+    overflow: hidden; /* Canvas takes full window */
+}
+
+#three-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+}
+
+/* Header */
+.top-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    font-size: 1.2rem;
+}
+
+.logo span {
+    color: var(--primary);
+    margin-left: 4px;
+}
+
+/* Hero Section */
+.hero {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glass-card {
+
+    -webkit-backdrop-filter: blur(24px);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.glass-card h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.glass-card .highlight {
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.glass-card .message {
+    font-size: 1.2rem;
+    font-weight: 200;
+    opacity: 0.8;
+}
+
+/* Pulsing Animation */
+.pulsing-text {
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px var(--primary)); }
+    50% { transform: scale(1.02); filter: drop-shadow(0 0 15px var(--primary-container)); }
+}
+
+.glow-orb {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--primary-container) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    opacity: 0.2;
+    filter: blur(40px);
+}
+
+/* Footer */
+.bottom-nav {
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    font-weight: 200;
+    letter-spacing: 0.1em;
+}
+
+/* Intro Animation Element */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.star {
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 20px 10px white;
+    transform: scale(0);
+}
